@@ -661,6 +661,22 @@
             <div id="vitals-modal-body" class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-3 text-xs" style="background: var(--app-bg);"></div>
           </div>
 
+          <!-- Searchable A–Z Aged Care Acronyms & Jargon Guide (Drew's Suggestion!) -->
+          <div id="glossary-modal" class="hidden absolute inset-0 z-40 flex flex-col bg-white animate-slide-up">
+            <div class="px-5 py-3.5 flex items-center justify-between shrink-0 bg-white" style="border-bottom: 1px solid var(--line-soft);">
+              <div class="min-w-0 pr-2">
+                <div class="text-sm font-bold" style="color: var(--ink);">Aged Care Acronyms (A–Z)</div>
+                <div class="text-[11px]" style="color: var(--muted);">Plain-English guide to Aussie aged-care &amp; medical TLAs</div>
+              </div>
+              <button onclick="closeGlossaryModal()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0" style="background: var(--app-bg); color: var(--muted);">Done</button>
+            </div>
+            <div class="px-4 pt-3 pb-2 space-y-2 bg-white shrink-0" style="border-bottom: 1px solid var(--line-soft);">
+              <input id="glossary-search" type="text" oninput="renderGlossaryList()" placeholder="Search acronym or word (e.g., IAT, PRN, MTDM, 4WW)..." class="w-full px-3.5 py-2 rounded-xl text-xs focus:outline-none" style="background: var(--app-bg); border: 1px solid var(--line); color: var(--ink);" />
+              <div id="glossary-cat-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+            </div>
+            <div id="glossary-list" class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-2.5 text-xs" style="background: var(--app-bg);"></div>
+          </div>
+
           <!-- Tester Feedback Modal -->
           <div id="feedback-modal" class="hidden absolute inset-0 z-50 flex items-end" style="background: rgba(30, 44, 54, 0.45);">
             <div class="w-full rounded-t-[28px] bg-white p-5 space-y-3.5 animate-slide-up max-h-[88%] overflow-y-auto shadow-xl">
@@ -3134,6 +3150,86 @@
       `;
     }
 
+    // --- A–Z Aged Care Acronyms & Jargon Guide (32 Plain-English Aussie Terms) ---
+    const GLOSSARY_TERMS = [
+      { term: '4WW', full: 'Four-Wheeled Walker', cat: 'Support', desc: 'A wheeled walking frame (wheelie walker) with hand brakes and often a built-in seat for balance and safety.' },
+      { term: 'ACD', full: 'Advance Care Directive', cat: 'Legal', desc: 'A written record of a person’s preferences for future medical treatment if they become unable to speak for themselves.' },
+      { term: 'ADL', full: 'Activities of Daily Living', cat: 'Aged Care', desc: 'Everyday personal self-care tasks: showering, dressing, toileting, eating, walking, and getting out of bed.' },
+      { term: 'AIN / PCA', full: 'Assistant in Nursing / Personal Care Assistant', cat: 'Support', desc: 'Trained care staff who assist with showering, dressing, mobility, meals, and daily comfort.' },
+      { term: 'AN-ACC', full: 'Australian National Aged Care Classification', cat: 'Aged Care', desc: 'The Australian Government funding assessment used when an older person enters permanent or respite residential aged care.' },
+      { term: 'ARP / NFR', full: 'Acute Resuscitation Plan / Not For Resuscitation', cat: 'Legal', desc: 'A doctor-signed medical form recording whether CPR or emergency resuscitation should be attempted.' },
+      { term: 'BD / TDS / QID', full: 'Twice / Three Times / Four Times Daily', cat: 'Medical', desc: 'Common script shorthand for how often a medication is taken each day (BD = 2x, TDS = 3x, QID = 4x).' },
+      { term: 'BGL', full: 'Blood Glucose Level', cat: 'Medical', desc: 'Blood sugar reading measured in Australia in mmol/L (often checked fasting, before meals, or after meals).' },
+      { term: 'BP', full: 'Blood Pressure', cat: 'Medical', desc: 'Written as two numbers like 120/80 — the top number is when the heart beats, the bottom number is when it rests.' },
+      { term: 'BPSD', full: 'Behavioural & Psychological Symptoms of Dementia', cat: 'Medical', desc: 'Changes like restlessness, sundowning, confusion, anxiety, or resistance to showering that can occur with dementia.' },
+      { term: 'Carer Gateway', full: 'Australian Government Carer Support (1800 422 737)', cat: 'Support', desc: 'Free national service offering phone counselling, peer groups, planned respite, and 24/7 emergency respite for unpaid carers.' },
+      { term: 'CHSP', full: 'Commonwealth Home Support Programme', cat: 'Aged Care', desc: 'Entry-level government-subsidised help at home (cleaning, transport, meals, gardening, basic personal care).' },
+      { term: 'DVA', full: 'Department of Veterans’ Affairs', cat: 'Aged Care', desc: 'Government support and White/Gold health cards for eligible Australian veterans and war widows/widowers.' },
+      { term: 'EG / EPG', full: 'Enduring Guardianship / Enduring Power of Guardianship', cat: 'Legal', desc: 'Legal appointment (used in NSW, TAS, WA) allowing a trusted person to make lifestyle, accommodation, and care decisions.' },
+      { term: 'EN', full: 'Enrolled Nurse', cat: 'Medical', desc: 'Diploma-qualified nurse registered with AHPRA who works alongside Registered Nurses to deliver clinical care and medications.' },
+      { term: 'EPOA / POA', full: 'Enduring Power of Attorney', cat: 'Legal', desc: 'Legal document appointing someone to handle financial, property, or (in QLD/ACT/VIC) personal/health decisions.' },
+      { term: 'FRAIL', full: 'Fatigue, Resistance, Ambulation, Illnesses, Loss of weight', cat: 'Aged Care', desc: 'A 5-question frailty screen used in My Aged Care assessments to spot declining energy, strength, or weight loss.' },
+      { term: 'HCP', full: 'Home Care Package (Legacy Name)', cat: 'Aged Care', desc: 'The older Levels 1–4 home-care funding program, now transitioned into Australia’s Support at Home (SaH) program.' },
+      { term: 'IADL', full: 'Instrumental Activities of Daily Living', cat: 'Aged Care', desc: 'Everyday household independence tasks: cooking, shopping, housework, paying bills, managing medications, and transport.' },
+      { term: 'IAT', full: 'Integrated Assessment Tool (Form 2606)', cat: 'Aged Care', desc: 'The official My Aged Care assessment form used by assessors to decide what home, respite, or residential supports are approved.' },
+      { term: 'IDDSI', full: 'International Dysphagia Diet Standardisation Initiative', cat: 'Medical', desc: 'Standard food and fluid thickness levels (e.g. Soft & Bite-Sized, Minced & Moist, Mildly Thick fluids) to prevent choking.' },
+      { term: 'MAC', full: 'My Aged Care (1800 200 422)', cat: 'Aged Care', desc: 'The Australian Government gateway for registering, getting assessed, and accessing subsidised aged care services.' },
+      { term: 'Mane / Nocte', full: 'Morning / Night (Medications)', cat: 'Medical', desc: 'Prescription shorthand meaning take in the morning (Mane) or at night before bed (Nocte).' },
+      { term: 'MTDM', full: 'Medical Treatment Decision Maker', cat: 'Legal', desc: 'The Victorian legal role for the person authorised to make medical treatment decisions if someone loses capacity.' },
+      { term: 'OPAN', full: 'Older Persons Advocacy Network (1800 700 600)', cat: 'Support', desc: 'Free, independent, confidential aged-care advocacy across Australia to help families navigate services and rights.' },
+      { term: 'OT', full: 'Occupational Therapist', cat: 'Support', desc: 'Allied health specialist who assesses home safety and recommends rails, shower chairs, ramps, and daily-living aids.' },
+      { term: 'PHQ-4', full: 'Patient Health Questionnaire (4-Item)', cat: 'Aged Care', desc: 'Short 4-question mood and anxiety check used during My Aged Care assessments.' },
+      { term: 'PRN', full: 'Pro Re Nata (“As Needed”)', cat: 'Medical', desc: 'Medications taken only when required (for example, pain relief or occasional anxiety/nausea relief) rather than daily.' },
+      { term: 'Respite', full: 'Short-Term Planned or Emergency Care Break', cat: 'Support', desc: 'Temporary in-home, day-centre, or residential care so family carers can rest, recover, or handle emergencies.' },
+      { term: 'RN', full: 'Registered Nurse', cat: 'Medical', desc: 'University-qualified nurse registered with AHPRA who manages complex clinical assessments, wound care, and care planning.' },
+      { term: 'SaH', full: 'Support at Home Program', cat: 'Aged Care', desc: 'Australia’s updated government home-care funding program helping older Australians stay safely in their own home.' },
+      { term: 'SpO₂ / O₂', full: 'Oxygen Saturation Level', cat: 'Medical', desc: 'The percentage of oxygen carried in the blood, measured with a small painless fingertip clip (pulse oximeter).' },
+      { term: 'TIS / NRS', full: 'Translating & Interpreting Service / National Relay Service', cat: 'Support', desc: 'Free Australian interpreter (131 450) and hearing/speech relay services for My Aged Care and medical visits.' },
+      { term: 'Webster-pak', full: 'Pharmacy Dose Administration Aid (Blister Pack)', cat: 'Medical', desc: 'A weekly sealed foil pack prepared by your regular pharmacy grouping medications by morning, lunch, dinner, and bedtime.' }
+    ];
+    let glossaryCat = 'All';
+    function openGlossaryModal() {
+      const s = document.getElementById('glossary-search');
+      if (s) s.value = '';
+      glossaryCat = 'All';
+      renderGlossaryList();
+      document.getElementById('glossary-modal').classList.remove('hidden');
+    }
+    function closeGlossaryModal() {
+      document.getElementById('glossary-modal').classList.add('hidden');
+    }
+    function setGlossaryCat(cat) {
+      glossaryCat = cat;
+      renderGlossaryList();
+    }
+    function renderGlossaryList() {
+      const cats = ['All', 'Aged Care', 'Medical', 'Legal', 'Support'];
+      document.getElementById('glossary-cat-pills').innerHTML = cats.map(c => `
+        <button type="button" onclick="setGlossaryCat('${c}')" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold" style="${glossaryCat === c ? 'background: var(--brand); color: #FFFFFF;' : 'background: var(--app-bg); color: var(--ink); border: 1px solid var(--line);'}">${c}</button>
+      `).join('');
+      const q = ((document.getElementById('glossary-search') || {}).value || '').trim().toLowerCase();
+      const filtered = GLOSSARY_TERMS.filter(item => {
+        const catOk = glossaryCat === 'All' || item.cat === glossaryCat;
+        const qOk = !q || item.term.toLowerCase().includes(q) || item.full.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      const list = document.getElementById('glossary-list');
+      if (!filtered.length) {
+        list.innerHTML = `<div class="p-4 rounded-2xl bg-white text-center" style="color: var(--muted);">No matching acronyms found for “${q}”.</div>`;
+        return;
+      }
+      list.innerHTML = filtered.map(item => `
+        <div class="p-3.5 rounded-2xl bg-white soft-shadow space-y-1" style="border: 1px solid var(--line-soft);">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold" style="color: var(--brand-dark);">${item.term}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background: var(--brand-soft); color: var(--brand-dark);">${item.cat}</span>
+          </div>
+          <div class="font-semibold text-xs" style="color: var(--ink);">${item.full}</div>
+          <div class="leading-relaxed" style="color: var(--muted);">${item.desc}</div>
+        </div>
+      `).join('');
+    }
+
     // --- Build 3 Helpers: Control Panel Check-in Toggle, Quick Calendar & Custom Docs ---
     function toggleCheckinPanel() {
       state.checkinExpanded = !state.checkinExpanded;
@@ -3955,10 +4051,16 @@
               ` : ''}
             </div>
 
-            <button onclick="openMacGuideModal()" class="w-full px-4 py-2.5 rounded-2xl bg-white flex items-center justify-between text-xs" style="border: 1px dashed var(--line); color: var(--brand-dark);">
-              <span class="font-semibold">Not linked with My Aged Care yet? Step-by-step guide</span>
-              <span class="font-bold">Open →</span>
-            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="openMacGuideModal()" class="px-3 py-2.5 rounded-2xl bg-white text-left text-xs" style="border: 1px dashed var(--line); color: var(--brand-dark);">
+                <div class="font-bold">My Aged Care</div>
+                <div class="text-[10px]" style="color: var(--muted);">Step-by-step guide →</div>
+              </button>
+              <button onclick="openGlossaryModal()" class="px-3 py-2.5 rounded-2xl bg-white text-left text-xs" style="border: 1px dashed var(--line); color: var(--brand-dark);">
+                <div class="font-bold">? Acronyms (A–Z)</div>
+                <div class="text-[10px]" style="color: var(--muted);">IAT, PRN, MTDM, 4WW →</div>
+              </button>
+            </div>
           `;
         }
       }
@@ -4027,7 +4129,10 @@
           ${state.vaultSubTab === 'abilities' ? `
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2 px-1 flex-wrap">
-                <div class="text-xs font-semibold" style="color: var(--ink);">IAT &amp; AN-ACC Profile</div>
+                <div class="flex items-center gap-2">
+                  <div class="text-xs font-semibold" style="color: var(--ink);">IAT &amp; AN-ACC Profile</div>
+                  <button onclick="openGlossaryModal()" class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background: var(--brand-soft); color: var(--brand-dark);">? Acronyms</button>
+                </div>
                 <div class="inline-flex rounded-full p-0.5 text-xs bg-white" style="border: 1px solid var(--line);">
                   <button onclick="setAbilitiesView('current')" class="px-2.5 py-1 rounded-full font-medium" style="${state.abilitiesView === 'current' ? 'background: var(--brand); color: #FFFFFF;' : 'color: var(--muted);'}">Current</button>
                   ${!isHelper ? `<button onclick="setAbilitiesView('readout')" class="px-2.5 py-1 rounded-full font-medium" style="${state.abilitiesView === 'readout' ? 'background: var(--brand); color: #FFFFFF;' : 'color: var(--muted);'}">Read-Out</button>` : ''}
@@ -4482,7 +4587,10 @@
         screen.innerHTML = `
           <div class="px-1 flex items-start justify-between gap-2">
             <div>
-              <div class="text-base font-semibold" style="color: var(--ink);">Assessment Read-Out &amp; Briefs</div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <div class="text-base font-semibold" style="color: var(--ink);">Assessment Read-Out &amp; Briefs</div>
+                <button onclick="openGlossaryModal()" class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background: var(--brand-soft); color: var(--brand-dark);">? Acronyms</button>
+              </div>
               <div class="text-xs mt-0.5" style="color: var(--muted);">Every Form 2606 section compiled and ready</div>
             </div>
             <button onclick="openPaywall()" class="px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0" style="background: ${isPlus ? 'var(--sage-bg)' : 'var(--warm-bg)'}; color: ${isPlus ? 'var(--sage-ink)' : 'var(--warm-ink)'};">${isPlus ? '★ Plus Active' : '★ Plus PDFs'}</button>
