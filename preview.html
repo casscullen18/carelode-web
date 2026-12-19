@@ -661,17 +661,20 @@
             <div id="vitals-modal-body" class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-3 text-xs" style="background: var(--app-bg);"></div>
           </div>
 
-          <!-- Searchable A–Z Aged Care Acronyms & Jargon Guide (Drew's Suggestion!) -->
+          <!-- Searchable A–Z Aged Care, Hospital & Medical Acronym Decoder -->
           <div id="glossary-modal" class="hidden absolute inset-0 z-40 flex flex-col bg-white animate-slide-up">
             <div class="px-5 py-3.5 flex items-center justify-between shrink-0 bg-white" style="border-bottom: 1px solid var(--line-soft);">
               <div class="min-w-0 pr-2">
-                <div class="text-sm font-bold" style="color: var(--ink);">Aged Care Acronyms (A–Z)</div>
-                <div class="text-[11px]" style="color: var(--muted);">Plain-English guide to Aussie aged-care &amp; medical TLAs</div>
+                <div class="text-sm font-bold leading-tight" style="color: var(--ink);">Aged Care, Hospital &amp; Medical Acronym Decoder</div>
+                <div class="text-[11px]" style="color: var(--muted);">Plain-English Australian Guide (A–Z) • 173 terms</div>
               </div>
               <button onclick="closeGlossaryModal()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0" style="background: var(--app-bg); color: var(--muted);">Done</button>
             </div>
+            <div class="px-4 py-2 text-[11px] leading-snug shrink-0" style="background: var(--brand-soft); color: var(--brand-dark); border-bottom: 1px solid var(--line-soft);">
+              Plain-English guide to help families read letters and notes — always ask your GP, nurse, or hospital team to explain what a term or result means for your loved one.
+            </div>
             <div class="px-4 pt-3 pb-2 space-y-2 bg-white shrink-0" style="border-bottom: 1px solid var(--line-soft);">
-              <input id="glossary-search" type="text" oninput="renderGlossaryList()" placeholder="Search acronym or word (e.g., IAT, PRN, MTDM, 4WW)..." class="w-full px-3.5 py-2 rounded-xl text-xs focus:outline-none" style="background: var(--app-bg); border: 1px solid var(--line); color: var(--ink);" />
+              <input id="glossary-search" type="text" oninput="renderGlossaryList()" placeholder="Search e.g. IAT, FASF, BIBA, FBC, BD, POA..." class="w-full px-3.5 py-2 rounded-xl text-xs focus:outline-none" style="background: var(--app-bg); border: 1px solid var(--line); color: var(--ink);" />
               <div id="glossary-cat-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
             </div>
             <div id="glossary-list" class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-2.5 text-xs" style="background: var(--app-bg);"></div>
@@ -3150,44 +3153,192 @@
       `;
     }
 
-    // --- A–Z Aged Care Acronyms & Jargon Guide (32 Plain-English Aussie Terms) ---
+    // --- A–Z Aged Care, Hospital & Medical Acronym Decoder (173 Plain-English Aussie Terms) ---
     const GLOSSARY_TERMS = [
-      { term: '4WW', full: 'Four-Wheeled Walker', cat: 'Support', desc: 'A wheeled walking frame (wheelie walker) with hand brakes and often a built-in seat for balance and safety.' },
-      { term: 'ACD', full: 'Advance Care Directive', cat: 'Legal', desc: 'A written record of a person’s preferences for future medical treatment if they become unable to speak for themselves.' },
-      { term: 'ADL', full: 'Activities of Daily Living', cat: 'Aged Care', desc: 'Everyday personal self-care tasks: showering, dressing, toileting, eating, walking, and getting out of bed.' },
-      { term: 'AIN / PCA', full: 'Assistant in Nursing / Personal Care Assistant', cat: 'Support', desc: 'Trained care staff who assist with showering, dressing, mobility, meals, and daily comfort.' },
-      { term: 'AN-ACC', full: 'Australian National Aged Care Classification', cat: 'Aged Care', desc: 'The Australian Government funding assessment used when an older person enters permanent or respite residential aged care.' },
-      { term: 'ARP / NFR', full: 'Acute Resuscitation Plan / Not For Resuscitation', cat: 'Legal', desc: 'A doctor-signed medical form recording whether CPR or emergency resuscitation should be attempted.' },
-      { term: 'BD / TDS / QID', full: 'Twice / Three Times / Four Times Daily', cat: 'Medical', desc: 'Common script shorthand for how often a medication is taken each day (BD = 2x, TDS = 3x, QID = 4x).' },
-      { term: 'BGL', full: 'Blood Glucose Level', cat: 'Medical', desc: 'Blood sugar reading measured in Australia in mmol/L (often checked fasting, before meals, or after meals).' },
-      { term: 'BP', full: 'Blood Pressure', cat: 'Medical', desc: 'Written as two numbers like 120/80 — the top number is when the heart beats, the bottom number is when it rests.' },
-      { term: 'BPSD', full: 'Behavioural & Psychological Symptoms of Dementia', cat: 'Medical', desc: 'Changes like restlessness, sundowning, confusion, anxiety, or resistance to showering that can occur with dementia.' },
-      { term: 'Carer Gateway', full: 'Australian Government Carer Support (1800 422 737)', cat: 'Support', desc: 'Free national service offering phone counselling, peer groups, planned respite, and 24/7 emergency respite for unpaid carers.' },
-      { term: 'CHSP', full: 'Commonwealth Home Support Programme', cat: 'Aged Care', desc: 'Entry-level government-subsidised help at home (cleaning, transport, meals, gardening, basic personal care).' },
-      { term: 'DVA', full: 'Department of Veterans’ Affairs', cat: 'Aged Care', desc: 'Government support and White/Gold health cards for eligible Australian veterans and war widows/widowers.' },
-      { term: 'EG / EPG', full: 'Enduring Guardianship / Enduring Power of Guardianship', cat: 'Legal', desc: 'Legal appointment (used in NSW, TAS, WA) allowing a trusted person to make lifestyle, accommodation, and care decisions.' },
-      { term: 'EN', full: 'Enrolled Nurse', cat: 'Medical', desc: 'Diploma-qualified nurse registered with AHPRA who works alongside Registered Nurses to deliver clinical care and medications.' },
-      { term: 'EPOA / POA', full: 'Enduring Power of Attorney', cat: 'Legal', desc: 'Legal document appointing someone to handle financial, property, or (in QLD/ACT/VIC) personal/health decisions.' },
-      { term: 'FRAIL', full: 'Fatigue, Resistance, Ambulation, Illnesses, Loss of weight', cat: 'Aged Care', desc: 'A 5-question frailty screen used in My Aged Care assessments to spot declining energy, strength, or weight loss.' },
-      { term: 'HCP', full: 'Home Care Package (Legacy Name)', cat: 'Aged Care', desc: 'The older Levels 1–4 home-care funding program, now transitioned into Australia’s Support at Home (SaH) program.' },
-      { term: 'IADL', full: 'Instrumental Activities of Daily Living', cat: 'Aged Care', desc: 'Everyday household independence tasks: cooking, shopping, housework, paying bills, managing medications, and transport.' },
-      { term: 'IAT', full: 'Integrated Assessment Tool (Form 2606)', cat: 'Aged Care', desc: 'The official My Aged Care assessment form used by assessors to decide what home, respite, or residential supports are approved.' },
-      { term: 'IDDSI', full: 'International Dysphagia Diet Standardisation Initiative', cat: 'Medical', desc: 'Standard food and fluid thickness levels (e.g. Soft & Bite-Sized, Minced & Moist, Mildly Thick fluids) to prevent choking.' },
-      { term: 'MAC', full: 'My Aged Care (1800 200 422)', cat: 'Aged Care', desc: 'The Australian Government gateway for registering, getting assessed, and accessing subsidised aged care services.' },
-      { term: 'Mane / Nocte', full: 'Morning / Night (Medications)', cat: 'Medical', desc: 'Prescription shorthand meaning take in the morning (Mane) or at night before bed (Nocte).' },
-      { term: 'MTDM', full: 'Medical Treatment Decision Maker', cat: 'Legal', desc: 'The Victorian legal role for the person authorised to make medical treatment decisions if someone loses capacity.' },
-      { term: 'OPAN', full: 'Older Persons Advocacy Network (1800 700 600)', cat: 'Support', desc: 'Free, independent, confidential aged-care advocacy across Australia to help families navigate services and rights.' },
-      { term: 'OT', full: 'Occupational Therapist', cat: 'Support', desc: 'Allied health specialist who assesses home safety and recommends rails, shower chairs, ramps, and daily-living aids.' },
-      { term: 'PHQ-4', full: 'Patient Health Questionnaire (4-Item)', cat: 'Aged Care', desc: 'Short 4-question mood and anxiety check used during My Aged Care assessments.' },
-      { term: 'PRN', full: 'Pro Re Nata (“As Needed”)', cat: 'Medical', desc: 'Medications taken only when required (for example, pain relief or occasional anxiety/nausea relief) rather than daily.' },
-      { term: 'Respite', full: 'Short-Term Planned or Emergency Care Break', cat: 'Support', desc: 'Temporary in-home, day-centre, or residential care so family carers can rest, recover, or handle emergencies.' },
-      { term: 'RN', full: 'Registered Nurse', cat: 'Medical', desc: 'University-qualified nurse registered with AHPRA who manages complex clinical assessments, wound care, and care planning.' },
-      { term: 'SaH', full: 'Support at Home Program', cat: 'Aged Care', desc: 'Australia’s updated government home-care funding program helping older Australians stay safely in their own home.' },
-      { term: 'SpO₂ / O₂', full: 'Oxygen Saturation Level', cat: 'Medical', desc: 'The percentage of oxygen carried in the blood, measured with a small painless fingertip clip (pulse oximeter).' },
-      { term: 'TIS / NRS', full: 'Translating & Interpreting Service / National Relay Service', cat: 'Support', desc: 'Free Australian interpreter (131 450) and hearing/speech relay services for My Aged Care and medical visits.' },
-      { term: 'Webster-pak', full: 'Pharmacy Dose Administration Aid (Blister Pack)', cat: 'Medical', desc: 'A weekly sealed foil pack prepared by your regular pharmacy grouping medications by morning, lunch, dinner, and bedtime.' }
+      {"term": "2/7, 2/52, 2/12", "full": "Hospital Time Shorthand (Days / Weeks / Months)", "cat": "Hospital & Discharge", "desc": "A classic fraction shorthand doctors use for timeframes: /7 means days (e.g. 2/7 = 2 days), /52 means weeks (e.g. 2/52 = 2 weeks), and /12 means months (e.g. 2/12 = 2 months).", "tip": "“F/U GP in 1/52” simply means “book a follow-up visit with your GP in 1 week”."},
+      {"term": "2WW", "full": "Two-Wheeled Walker", "cat": "Aged Care & Mobility", "desc": "A lightweight walking frame with two wheels on the front legs and glide skis or rubber stoppers on the back. Easier to push forward than a pick-up frame while still moving at a steady pace.", "tip": "Physiotherapists often recommend a 2WW indoors when a 4-wheeled rollator feels too fast or unstable."},
+      {"term": "4WW", "full": "Four-Wheeled Walker (Rollator)", "cat": "Aged Care & Mobility", "desc": "A wheeled walking frame with hand brakes and a built-in seat (often called a wheelie walker). Helps older people walk further safely and rest when tired.", "tip": "Mention whether they use a 4WW indoors, outdoors, or only when tired during assessments."},
+      {"term": "AAOx3", "full": "Alert and Oriented × 3 (Person, Place, and Time)", "cat": "Hospital & Discharge", "desc": "Hospital note shorthand showing the person is awake, responsive, and knows who they are, where they are, and roughly what day/year it is."},
+      {"term": "ABG / VBG", "full": "Arterial / Venous Blood Gas", "cat": "Conditions & Tests", "desc": "Hospital blood tests checking oxygen, carbon dioxide, and acid–base balance in the blood (taken from an artery for ABG, or a vein for VBG)."},
+      {"term": "ACAT / ACAS / RAS", "full": "Aged Care Assessment Team / Service / Regional Assessment Service", "cat": "Aged Care & Mobility", "desc": "The former Australian names for My Aged Care assessment teams (called ACAS in Victoria). Even though assessments now run under a single assessment system using the IAT, many doctors, hospitals, and families still say “ACAT assessment”."},
+      {"term": "ACD", "full": "Advance Care Directive", "cat": "Legal", "desc": "A written document recording a person’s own wishes, values, and preferences for future medical treatment if they ever become too unwell to speak for themselves.", "tip": "Keep a copy in Folder → Docs and share it with the GP, hospital, and any aged care home."},
+      {"term": "ADL", "full": "Activities of Daily Living", "cat": "Aged Care & Mobility", "desc": "Everyday personal self-care tasks: showering, dressing, eating, using the toilet, moving from bed to chair, and walking around the house.", "tip": "Assessors look closely at how much hands-on help or prompting is needed on a tough day, not just a good day."},
+      {"term": "AF", "full": "Atrial Fibrillation", "cat": "Conditions & Tests", "desc": "A very common irregular heartbeat where the upper chambers of the heart beat out of rhythm. Doctors often manage it with rate-control medicines and blood thinners to lower stroke risk."},
+      {"term": "AKI", "full": "Acute Kidney Injury", "cat": "Conditions & Tests", "desc": "A sudden, often temporary dip in how well the kidneys are filtering — commonly triggered by dehydration, infection, or certain medicines during illness, and closely watched by doctors."},
+      {"term": "AMI / STEMI / NSTEMI", "full": "Acute Myocardial Infarction (Heart Attack Types)", "cat": "Conditions & Tests", "desc": "Clinical terms for an acute heart attack. STEMI and NSTEMI describe specific ECG tracing patterns that guide how urgently and in what way hospital heart teams treat the blocked artery."},
+      {"term": "AN-ACC", "full": "Australian National Aged Care Classification", "cat": "Aged Care & Mobility", "desc": "The funding model used by the Australian Government for residential aged care homes. An independent assessor looks at mobility, frailty, cognition, and care needs to classify funding.", "tip": "Use CareLode’s Respite, Residential & Hospital Handover PDF to show day-to-day support needs clearly."},
+      {"term": "aPTT / APTT", "full": "Activated Partial Thromboplastin Time", "cat": "Conditions & Tests", "desc": "A laboratory blood test measuring how quickly blood clots — commonly checked before procedures or when someone is on hospital blood-thinning drips like heparin."},
+      {"term": "BD", "full": "Twice Daily (bis in die)", "cat": "Meds & Routes", "desc": "Medication shorthand meaning take the dose twice a day — usually morning and evening.", "tip": "Always ask your pharmacist to write plain English (“morning and night”) on labels if Latin shorthand feels confusing."},
+      {"term": "BGL", "full": "Blood Glucose Level (Blood Sugar)", "cat": "Conditions & Tests", "desc": "A finger-prick or sensor reading measuring sugar in the blood (measured in mmol/L in Australia). Often checked fasting, before meals, after meals, or at bedtime.", "tip": "Log readings in CareLode’s Obs & Blood Sugars log to share trends calmly with your GP or diabetes educator."},
+      {"term": "BIBA", "full": "Brought In By Ambulance", "cat": "Hospital & Discharge", "desc": "Emergency Department shorthand noting the patient arrived by ambulance."},
+      {"term": "BIBF", "full": "Brought In By Family", "cat": "Hospital & Discharge", "desc": "Emergency Department shorthand noting a family member drove or accompanied the patient to hospital."},
+      {"term": "BIBP", "full": "Brought In By Police", "cat": "Hospital & Discharge", "desc": "Emergency Department shorthand noting police assisted in bringing the person safely to hospital (for example, after a welfare check or wandering incident)."},
+      {"term": "Bilat / B/L", "full": "Bilateral (Both Sides)", "cat": "Hospital & Discharge", "desc": "Affects both sides of the body — for example, “bilat ankle swelling” means swelling in both the left and right ankles."},
+      {"term": "BNO", "full": "Bowels Not Open", "cat": "Hospital & Discharge", "desc": "Nursing note shorthand meaning the person has not had a bowel motion yet (often tracked daily in hospital to prevent constipation)."},
+      {"term": "BO", "full": "Bowels Open", "cat": "Hospital & Discharge", "desc": "Nursing note shorthand meaning the person has had a bowel motion."},
+      {"term": "BP", "full": "Blood Pressure", "cat": "Conditions & Tests", "desc": "Two numbers showing the pressure of blood moving through the arteries (written like 120/80). The top number is when the heart beats; the bottom is when it rests between beats.", "tip": "Follow the personal target range set by your GP rather than online charts."},
+      {"term": "BPH", "full": "Benign Prostatic Hyperplasia", "cat": "Conditions & Tests", "desc": "A common, non-cancerous enlargement of the prostate gland in older men that can cause slower urine flow or more frequent night-time toilet trips."},
+      {"term": "BPSD", "full": "Behavioural and Psychological Symptoms of Dementia", "cat": "Conditions & Tests", "desc": "Changed behaviours or distress sometimes experienced with dementia — such as evening restlessness (“sundowning”), anxiety, pacing, calling out, or resisting personal care.", "tip": "Often triggered by pain, tiredness, noise, or confusion. Record what calms your loved one in “What Works Best”."},
+      {"term": "c/o", "full": "Complains Of", "cat": "Hospital & Discharge", "desc": "Standard medical shorthand meaning “reports” or “describes having” a symptom (e.g. “c/o sore knee”). It is neutral clinical language — it does not mean the person was being difficult."},
+      {"term": "CA", "full": "Carcinoma / Cancer", "cat": "Conditions & Tests", "desc": "Medical shorthand for cancer (e.g. “breast CA” or “bowel CA”). Ask the specialist or GP to explain the exact type, stage, and plan clearly."},
+      {"term": "CAD", "full": "Coronary Artery Disease", "cat": "Conditions & Tests", "desc": "Narrowing of the blood vessels that supply oxygen-rich blood to the heart muscle."},
+      {"term": "CAP", "full": "Community-Acquired Pneumonia", "cat": "Conditions & Tests", "desc": "A chest/lung infection (pneumonia) picked up in everyday life outside hospital."},
+      {"term": "Carer Gateway", "full": "Australian Government Carer Support Service", "cat": "Aged Care & Mobility", "desc": "A free national Australian service (1800 422 737) offering practical coaching, counselling, peer support, and emergency respite planning for unpaid family carers.", "tip": "You do not need to wait until crisis point — calling early sets up an emergency carer plan."},
+      {"term": "CCU", "full": "Coronary Care Unit", "cat": "Hospital & Discharge", "desc": "A specialised hospital ward with close heart-rhythm monitoring for people being treated for heart conditions."},
+      {"term": "CHF / CCF / HF", "full": "Congestive Heart Failure / Congestive Cardiac Failure / Heart Failure", "cat": "Conditions & Tests", "desc": "Means the heart muscle is pumping less strongly than it used to (not that the heart has stopped). Fluid can build up in the ankles or lungs, so doctors often monitor daily weight and fluid balance."},
+      {"term": "CHSP", "full": "Commonwealth Home Support Programme", "cat": "Aged Care & Mobility", "desc": "Entry-level government-subsidised help at home for older Australians who need one or two practical services — like cleaning, gardening, transport, meals, or social support."},
+      {"term": "CKD", "full": "Chronic Kidney Disease", "cat": "Conditions & Tests", "desc": "Long-term, gradual reduction in kidney filtering function, usually monitored calmly by the GP with regular blood and urine tests."},
+      {"term": "CMP", "full": "Calcium, Magnesium & Phosphate", "cat": "Conditions & Tests", "desc": "A routine blood test checking key mineral levels important for bones, muscles, nerves, and heart rhythm."},
+      {"term": "CNS", "full": "Central Nervous System", "cat": "Hospital & Discharge", "desc": "The brain and spinal cord. Used in doctor notes when summarising neurological exams or symptoms."},
+      {"term": "COPD", "full": "Chronic Obstructive Pulmonary Disease", "cat": "Conditions & Tests", "desc": "An umbrella term for long-term lung conditions (including emphysema and chronic bronchitis) that narrow the airways and cause breathlessness or a persistent cough."},
+      {"term": "CRP", "full": "C-Reactive Protein", "cat": "Conditions & Tests", "desc": "A blood test marker that rises when there is inflammation or infection somewhere in the body. Doctors track whether it trends up or down over time."},
+      {"term": "CVA", "full": "Cerebrovascular Accident (Stroke)", "cat": "Conditions & Tests", "desc": "The medical shorthand for a stroke — when blood flow to part of the brain is suddenly blocked or a blood vessel bleeds."},
+      {"term": "CVC", "full": "Central Venous Catheter", "cat": "Hospital & Discharge", "desc": "A soft, thin tube placed into a larger vein (usually in the neck or upper chest) in hospital when stronger medicines, fluids, or close monitoring are needed."},
+      {"term": "CVS", "full": "Cardiovascular System", "cat": "Hospital & Discharge", "desc": "The heart and blood vessels. Doctors write “CVS” before summarising heart sounds, pulse, and circulation findings."},
+      {"term": "D/C", "full": "Discharge (or Discontinue)", "cat": "Hospital & Discharge", "desc": "Has two common meanings depending on context: leaving hospital (“D/C home”) OR stopping a medication (“D/C aspirin”).", "tip": "Because D/C can mean either discharge or stop a medicine, always confirm medication changes with the pharmacist or GP."},
+      {"term": "DAMA", "full": "Discharge Against Medical Advice", "cat": "Hospital & Discharge", "desc": "Recorded when a patient chooses to leave hospital before the medical team recommends it is safe to go home."},
+      {"term": "DDx", "full": "Differential Diagnosis", "cat": "Hospital & Discharge", "desc": "The shortlist of possible causes a doctor is considering and checking before confirming the final diagnosis."},
+      {"term": "Derm", "full": "Dermatology / Skin", "cat": "Hospital & Discharge", "desc": "Refers to the skin, rashes, wounds, or a skin specialist (dermatologist)."},
+      {"term": "DHx", "full": "Drug / Medication History", "cat": "Hospital & Discharge", "desc": "The list of current prescription medicines, over-the-counter tablets, vitamins, and allergies recorded by the hospital team."},
+      {"term": "DM", "full": "Diabetes Mellitus", "cat": "Conditions & Tests", "desc": "General medical term for diabetes — a condition where blood sugar levels run higher than usual without management."},
+      {"term": "DNW", "full": "Did Not Wait", "cat": "Hospital & Discharge", "desc": "Emergency Department shorthand meaning a patient left the waiting room before being seen by a doctor."},
+      {"term": "DVA", "full": "Department of Veterans’ Affairs", "cat": "Aged Care & Mobility", "desc": "Australian Government department supporting veterans, war widows, and eligible family members (Gold, White, or Orange Cards) with healthcare, home care, and transport entitlements.", "tip": "Keep the DVA file number and card colour saved in Folder → Profile."},
+      {"term": "DVT", "full": "Deep Vein Thrombosis", "cat": "Conditions & Tests", "desc": "A blood clot in a deep vein, most commonly in the calf or thigh. Often causes one-sided leg swelling, warmth, or tenderness."},
+      {"term": "Dx", "full": "Diagnosis", "cat": "Hospital & Discharge", "desc": "The medical condition or reason identified as causing the symptoms."},
+      {"term": "ED", "full": "Emergency Department", "cat": "Hospital & Discharge", "desc": "The hospital’s 24/7 emergency area (sometimes still called Casualty or A&E) for urgent injuries and sudden illness."},
+      {"term": "EDD", "full": "Estimated Date of Discharge", "cat": "Hospital & Discharge", "desc": "The hospital team’s rough target date for when someone may be medically ready to leave hospital (which can shift as recovery progresses).", "tip": "Ask the ward discharge planner early about home supports, transport, and equipment before EDD arrives."},
+      {"term": "EG / EPG", "full": "Enduring Guardian / Enduring Power of Guardianship", "cat": "Legal", "desc": "A legal appointment naming a trusted person to make personal, lifestyle, living-arrangement, or health decisions if someone can no longer decide for themselves. Exact names vary by Australian state.", "tip": "Different from Financial POA — check Settings → Australian State to see the exact legal term for your state."},
+      {"term": "Endo", "full": "Endocrine / Endocrinology", "cat": "Hospital & Discharge", "desc": "Refers to the body’s hormone system — most commonly diabetes, thyroid conditions, and bone health (osteoporosis) — or a hormone specialist."},
+      {"term": "ENT", "full": "Ear, Nose and Throat", "cat": "Hospital & Discharge", "desc": "Refers to ear, nose, sinus, hearing, or throat issues, or an ENT specialist doctor."},
+      {"term": "ESR", "full": "Erythrocyte Sedimentation Rate", "cat": "Conditions & Tests", "desc": "A blood test measuring inflammation in the body (often checked alongside CRP)."},
+      {"term": "ETT", "full": "Endotracheal Tube", "cat": "Hospital & Discharge", "desc": "A temporary breathing tube placed through the mouth into the windpipe during surgery under general anaesthetic or in intensive care."},
+      {"term": "F/U", "full": "Follow-Up", "cat": "Hospital & Discharge", "desc": "A planned check-in appointment or test after leaving hospital — for example, seeing the GP, outpatient clinic, or having repeat blood tests."},
+      {"term": "FASF", "full": "Fore-Arm Support Frame (Gutter Frame)", "cat": "Aged Care & Mobility", "desc": "A wheeled walking frame with padded forearm troughs (“gutters”) so a person can lean through their forearms rather than gripping with sore wrists, hands, or shoulders.", "tip": "Often used in hospital wards or after wrist, hand, or arm injuries while building walking confidence."},
+      {"term": "FBC", "full": "Full Blood Count", "cat": "Conditions & Tests", "desc": "One of the most common routine blood tests — checks red blood cells (for anaemia), white blood cells (for infection), and platelets (for clotting)."},
+      {"term": "FHx", "full": "Family History", "cat": "Hospital & Discharge", "desc": "Health conditions that run in close blood relatives (such as heart disease, stroke, or diabetes)."},
+      {"term": "FRAIL", "full": "FRAIL Scale (Fatigue, Resistance, Ambulation, Illnesses, Loss of weight)", "cat": "Aged Care & Mobility", "desc": "A quick 5-question frailty check used during My Aged Care (IAT) assessments looking at tiredness, climbing stairs, walking a block, health conditions, and recent weight loss."},
+      {"term": "GIT / GI", "full": "Gastrointestinal Tract", "cat": "Hospital & Discharge", "desc": "The digestive system — swallowing pipe, stomach, and bowels."},
+      {"term": "GORD", "full": "Gastro-Oesophageal Reflux Disease", "cat": "Conditions & Tests", "desc": "Long-term acid reflux or heartburn where stomach acid washes back up into the food pipe (called GERD in the US)."},
+      {"term": "GP", "full": "General Practitioner", "cat": "Aged Care & Mobility", "desc": "Your regular family doctor in the community who coordinates everyday health care, prescriptions, referrals to specialists, and care plans."},
+      {"term": "GU", "full": "Genitourinary System", "cat": "Hospital & Discharge", "desc": "The kidneys, bladder, urinary tract, and reproductive organs."},
+      {"term": "HAP", "full": "Hospital-Acquired Pneumonia", "cat": "Conditions & Tests", "desc": "A lung infection (pneumonia) that develops 48 hours or more after being admitted to hospital, which doctors treat with targeted antibiotics."},
+      {"term": "HbA1c", "full": "Glycated Haemoglobin (3-Month Average Blood Sugar)", "cat": "Conditions & Tests", "desc": "A blood test showing average blood sugar levels over the past 2 to 3 months — helpful for reviewing diabetes care over time."},
+      {"term": "HCP", "full": "Home Care Package", "cat": "Aged Care & Mobility", "desc": "Australia’s legacy coordinated home care funding program (Levels 1 to 4) for people with more complex ongoing needs at home — transitioning into the Support at Home (SaH) program."},
+      {"term": "HDU", "full": "High Dependency Unit", "cat": "Hospital & Discharge", "desc": "A hospital ward providing closer nursing care and monitoring than a general ward, often as a step up from a ward or a step down after ICU."},
+      {"term": "HMR / RMMR", "full": "Home Medicines Review / Residential Medication Management Review", "cat": "Aged Care & Mobility", "desc": "A free Medicare-funded review arranged by a GP where an accredited pharmacist visits at home (HMR) or in an aged care home (RMMR) to check all medicines, side effects, and interactions.", "tip": "Worth asking your GP for after a hospital stay or whenever someone is taking five or more regular medicines."},
+      {"term": "HOPC / HPC / HPI", "full": "History of Presenting Complaint / Illness", "cat": "Hospital & Discharge", "desc": "The story of what happened leading up to the hospital visit or doctor appointment — when symptoms started and how they changed."},
+      {"term": "HTN", "full": "Hypertension (High Blood Pressure)", "cat": "Conditions & Tests", "desc": "Ongoing high blood pressure, usually managed with lifestyle steps and/or daily blood pressure medicines prescribed by the GP."},
+      {"term": "Hx", "full": "History", "cat": "Hospital & Discharge", "desc": "Background information about a person’s health, symptoms, or past events."},
+      {"term": "IADL", "full": "Instrumental Activities of Daily Living", "cat": "Aged Care & Mobility", "desc": "Practical independence tasks needed to run a household: shopping, cooking, managing bills and medications, housework, using the phone, and getting to appointments.", "tip": "Families often take over IADLs quietly for months — documenting this helps assessors see the true care load."},
+      {"term": "IAT", "full": "Integrated Assessment Tool (My Aged Care Form 2606)", "cat": "Aged Care & Mobility", "desc": "The single national assessment form used by My Aged Care assessors to decide eligibility for home support, Support at Home, respite, or residential aged care.", "tip": "CareLode’s Folder → Abilities and IAT Read-Out follow Sections 1 to 13 in assessor order."},
+      {"term": "IBD / IBS", "full": "Inflammatory Bowel Disease / Irritable Bowel Syndrome", "cat": "Conditions & Tests", "desc": "Two different bowel conditions: IBD (such as Crohn’s or ulcerative colitis) involves chronic gut inflammation; IBS causes cramping, bloating, or bowel changes without inflammation."},
+      {"term": "ICU", "full": "Intensive Care Unit", "cat": "Hospital & Discharge", "desc": "A specialist hospital unit providing round-the-clock one-on-one nursing and advanced life-support monitoring for very unwell patients."},
+      {"term": "IDC", "full": "Indwelling Urinary Catheter", "cat": "Hospital & Discharge", "desc": "A soft, flexible tube resting in the bladder that drains urine into a collection bag (often used short-term in hospital, or sometimes longer-term with nursing support)."},
+      {"term": "IDDSI", "full": "International Dysphagia Diet Standardisation Initiative", "cat": "Aged Care & Mobility", "desc": "Standard numbered levels used by speech pathologists to describe safe food textures (e.g. Level 6 Soft & Bite-Sized, Level 5 Minced & Moist) and thickened fluids for people with swallowing difficulty.", "tip": "Record any speech pathologist diet or thickened-fluid level clearly in Folder → Medical so every carer follows it safely."},
+      {"term": "IHD", "full": "Ischaemic Heart Disease", "cat": "Conditions & Tests", "desc": "Reduced blood flow to the heart muscle due to narrowed coronary arteries (closely related to CAD and angina)."},
+      {"term": "IM", "full": "Intramuscular (Into a Muscle)", "cat": "Meds & Routes", "desc": "An injection given into a larger muscle — such as the upper arm or hip (e.g. vaccines or vitamin B12 shots)."},
+      {"term": "Inh", "full": "Inhaled (Puffer / Inhaler)", "cat": "Meds & Routes", "desc": "Medicine breathed into the lungs using a puffer, dry-powder inhaler, or spacer device."},
+      {"term": "INR", "full": "International Normalised Ratio", "cat": "Conditions & Tests", "desc": "A blood clotting test most commonly checked regularly for people taking warfarin, so the GP can keep the blood-thinning level right in their target zone."},
+      {"term": "IV / PIV", "full": "Intravenous / Peripheral IV Drip (Into a Vein)", "cat": "Meds & Routes", "desc": "Fluids or medicines given directly into a vein. A PIV (peripheral IV) is the standard small plastic cannula placed in a hand or arm vein in hospital."},
+      {"term": "L / Lt", "full": "Left", "cat": "Hospital & Discharge", "desc": "Shorthand for the left side of the patient’s body (e.g. “Lt hip” = left hip)."},
+      {"term": "LFT", "full": "Liver Function Tests", "cat": "Conditions & Tests", "desc": "A panel of blood tests checking liver enzymes and proteins to see how well the liver and bile ducts are working."},
+      {"term": "LMO", "full": "Local Medical Officer", "cat": "Aged Care & Mobility", "desc": "Another term for a regular GP (General Practitioner), still commonly written on hospital discharge summaries and specialist letters (e.g. “F/U with LMO in 1/52”)."},
+      {"term": "LOC", "full": "Loss of Consciousness", "cat": "Hospital & Discharge", "desc": "Fainting, blacking out, or becoming unresponsive for a period of time. “No LOC” means the person stayed awake and conscious."},
+      {"term": "MAC", "full": "My Aged Care", "cat": "Aged Care & Mobility", "desc": "The Australian Government’s main gateway (1800 200 422 / myagedcare.gov.au) for registering, getting an aged care assessment, and accessing government-funded aged care services.", "tip": "Keep your loved one’s AC / My Aged Care ID number saved in Folder → Profile so it’s handy on every phone call."},
+      {"term": "mane", "full": "In the Morning", "cat": "Meds & Routes", "desc": "Prescription and med-chart shorthand meaning take this medicine in the morning (often used for fluid tablets so sleep isn’t interrupted)."},
+      {"term": "MC&S", "full": "Microscopy, Culture & Sensitivity", "cat": "Conditions & Tests", "desc": "A lab test on a urine, sputum, or wound swab checking which germ is causing an infection and which specific antibiotic will treat it best."},
+      {"term": "Mets", "full": "Metastases", "cat": "Conditions & Tests", "desc": "Cancer cells that have spread from where the cancer first started to another part of the body."},
+      {"term": "MI", "full": "Myocardial Infarction (Heart Attack)", "cat": "Conditions & Tests", "desc": "The clinical term for a heart attack — when blood flow to part of the heart muscle is blocked."},
+      {"term": "MMSE / MoCA / RUDAS", "full": "Mini-Mental State Exam / Montreal Cognitive Assessment / RUDAS", "cat": "Aged Care & Mobility", "desc": "Brief memory and thinking screening checks used by doctors, memory clinics, and assessors. RUDAS is designed to work fairly across different languages and cultural backgrounds.", "tip": "A screening score alone is not a diagnosis — tiredness, poor hearing, infections, or stress can affect results on the day."},
+      {"term": "MSK", "full": "Musculoskeletal System", "cat": "Hospital & Discharge", "desc": "Muscles, bones, joints, tendons, and ligaments."},
+      {"term": "MSU", "full": "Mid-Stream Urine Sample", "cat": "Conditions & Tests", "desc": "A clean-catch urine sample collected mid-flow to test accurately for a urinary tract infection (UTI)."},
+      {"term": "MTDM", "full": "Medical Treatment Decision Maker", "cat": "Legal", "desc": "The Victorian legal term (with similar roles in other states) for the person legally authorised to make medical treatment decisions if someone loses decision-making capacity."},
+      {"term": "N&V", "full": "Nausea and Vomiting", "cat": "Hospital & Discharge", "desc": "Feeling sick in the stomach (nausea) and throwing up (vomiting)."},
+      {"term": "NAD", "full": "No Abnormality Detected", "cat": "Hospital & Discharge", "desc": "Reassuring shorthand meaning nothing unusual or concerning was found on that particular exam or scan."},
+      {"term": "NBM", "full": "Nil By Mouth", "cat": "Meds & Routes", "desc": "No food, water, or oral tablets for a set period — usually while fasting before surgery/tests, or while waiting for a speech pathologist swallowing check.", "tip": "If you see an NBM sign above a hospital bed, always check with the nurse before offering even a sip of water or lolly."},
+      {"term": "NDIS", "full": "National Disability Insurance Scheme", "cat": "Aged Care & Mobility", "desc": "Australia’s national support scheme for eligible people under 65 with permanent and significant disability — including people living with Younger Onset Dementia."},
+      {"term": "Neb", "full": "Nebulised (Mist Mask)", "cat": "Meds & Routes", "desc": "Liquid airway medicine turned into a gentle fine mist and breathed in through a face mask or mouthpiece."},
+      {"term": "NFR / ARP", "full": "Not For Resuscitation / Acute Resuscitation Plan", "cat": "Legal", "desc": "A clinical plan discussed with a doctor and signed to guide paramedics and hospital staff on whether CPR or intensive life-support treatments should be attempted in an emergency.", "tip": "Keep any signed plan easily reachable at home (often on the fridge) and note its location on CareLode’s Emergency Card."},
+      {"term": "NG", "full": "Via Nasogastric Tube", "cat": "Meds & Routes", "desc": "Medication-chart route meaning liquid or specially prepared medicine is given down a nasogastric (nose-to-stomach) tube rather than swallowed by mouth."},
+      {"term": "NGT", "full": "Nasogastric Tube", "cat": "Hospital & Discharge", "desc": "A thin, flexible tube passed gently through the nose down into the stomach, used short-term in hospital to give liquid nutrition/medicines or to rest and drain the stomach."},
+      {"term": "NKA / NKDA", "full": "No Known Allergies / No Known Drug Allergies", "cat": "Hospital & Discharge", "desc": "Notes that the person has no recorded allergies (NKA) or no recorded medication allergies (NKDA).", "tip": "Always double-check this line on hospital discharge summaries if your loved one actually has a medicine or food allergy."},
+      {"term": "nocte", "full": "At Night (Bedtime)", "cat": "Meds & Routes", "desc": "Prescription and med-chart shorthand meaning take this medicine at night or before bed."},
+      {"term": "OA", "full": "Osteoarthritis", "cat": "Conditions & Tests", "desc": "Common wear-and-tear joint arthritis causing stiffness or aching in joints like the knees, hips, hands, or spine."},
+      {"term": "OD", "full": "Once Daily (also Right Eye in eye notes)", "cat": "Meds & Routes", "desc": "On Australian medication charts, OD usually means “once a day” (though many hospitals now write “daily” for clarity). On eye clinic letters, OD can also mean right eye (oculus dexter)."},
+      {"term": "OE / O/E", "full": "On Examination", "cat": "Hospital & Discharge", "desc": "Introduces what the doctor or nurse observed when physically examining the person (like listening to the chest or checking swelling)."},
+      {"term": "OOB", "full": "Out of Bed", "cat": "Hospital & Discharge", "desc": "Ward shorthand showing the person was able to sit out in a chair or get up out of bed (e.g. “OOB to chair” is usually a positive recovery sign)."},
+      {"term": "OPAN", "full": "Older Persons Advocacy Network", "cat": "Aged Care & Mobility", "desc": "Free, independent, confidential advocacy across Australia (1800 700 600) helping older people and families understand aged care rights, fees, and service issues."},
+      {"term": "OPD", "full": "Outpatient Department", "cat": "Hospital & Discharge", "desc": "Hospital specialist clinics you visit for a daytime appointment without staying overnight."},
+      {"term": "ORIF", "full": "Open Reduction and Internal Fixation", "cat": "Hospital & Discharge", "desc": "A common surgical operation to line up a broken bone properly and hold it securely in place using internal plates, screws, or rods while it heals."},
+      {"term": "OSA", "full": "Obstructive Sleep Apnoea", "cat": "Conditions & Tests", "desc": "A sleep condition where the throat airway briefly narrows or pauses breathing during sleep, causing snoring and daytime tiredness (often treated with a CPAP machine)."},
+      {"term": "OT", "full": "Occupational Therapist / Operating Theatre", "cat": "Hospital & Discharge", "desc": "Has two common meanings: in aged care and rehab, an Occupational Therapist helps with home safety, grab rails, shower chairs, and everyday tasks. In surgical hospital notes, “OT” can also mean Operating Theatre (e.g. “for OT tomorrow”)."},
+      {"term": "PACU", "full": "Post-Anaesthesia Care Unit (Recovery)", "cat": "Hospital & Discharge", "desc": "The recovery room where nurses closely monitor a patient as they wake up smoothly after an operation and anaesthetic before returning to the ward."},
+      {"term": "PC", "full": "Presenting Complaint", "cat": "Hospital & Discharge", "desc": "The main symptom or reason that brought the person to the doctor or hospital today."},
+      {"term": "PE", "full": "Pulmonary Embolism", "cat": "Conditions & Tests", "desc": "A blood clot that travels to the lungs, causing sudden shortness of breath or chest pain. Requires urgent hospital care."},
+      {"term": "PEG", "full": "Percutaneous Endoscopic Gastrostomy (Stomach Feeding Tube)", "cat": "Meds & Routes", "desc": "A soft feeding tube placed directly through the tummy wall into the stomach to safely deliver nutrition, water, and medicines when swallowing is no longer safe."},
+      {"term": "PHQ-4", "full": "Patient Health Questionnaire-4", "cat": "Aged Care & Mobility", "desc": "A brief 4-question check-in used in My Aged Care assessments asking about feeling nervous, worried, down, or having little interest in usual activities over the past two weeks."},
+      {"term": "Physio", "full": "Physiotherapist", "cat": "Aged Care & Mobility", "desc": "An allied health professional who helps with strength, balance, walking safely, pain management, recovering after a fall or hospital stay, and prescribing the right walking aid."},
+      {"term": "PICC", "full": "Peripherally Inserted Central Catheter", "cat": "Hospital & Discharge", "desc": "A long, soft IV line threaded gently from a vein in the upper arm to a larger vein near the heart, often used when someone needs several weeks of IV antibiotics without repeated needle pokes."},
+      {"term": "PMHx", "full": "Past Medical History", "cat": "Hospital & Discharge", "desc": "A summary of a person’s existing or previous long-term health conditions."},
+      {"term": "PNS", "full": "Peripheral Nervous System", "cat": "Hospital & Discharge", "desc": "The nerves outside the brain and spinal cord that carry feeling and movement messages to the arms, hands, legs, and feet."},
+      {"term": "PO", "full": "By Mouth (Oral / per os)", "cat": "Meds & Routes", "desc": "Medicine swallowed by mouth as a tablet, capsule, or liquid."},
+      {"term": "POA / EPOA", "full": "Power of Attorney / Enduring Power of Attorney", "cat": "Legal", "desc": "A legal document letting a trusted person manage financial (and in some states personal/health) matters. “Enduring” means it continues to work even if the person loses capacity later.", "tip": "A General POA stops working if someone loses capacity — an Enduring POA (EPOA) is the one aged care teams usually ask to see."},
+      {"term": "PR", "full": "Per Rectum", "cat": "Meds & Routes", "desc": "Medicine given gently into the back passage (such as a suppository or enema) when tablets cannot be swallowed or for bowel relief."},
+      {"term": "PRN", "full": "As Required / When Needed (pro re nata)", "cat": "Meds & Routes", "desc": "Medications taken only when needed rather than on a fixed daily schedule — such as pain relief, nausea tablets, puffers, or soothing creams.", "tip": "Jotting down when PRN pain relief is needed in Care Notes helps the GP see if regular treatment needs a review."},
+      {"term": "PSA", "full": "Prostate-Specific Antigen", "cat": "Conditions & Tests", "desc": "A blood test measuring a protein made by the prostate gland. Levels can rise with age, benign enlargement (BPH), urine infection, or prostate cancer."},
+      {"term": "PSHx", "full": "Past Surgical History", "cat": "Hospital & Discharge", "desc": "A list of previous operations or procedures the person has had in the past."},
+      {"term": "PUF", "full": "Pick-Up Frame", "cat": "Aged Care & Mobility", "desc": "A standard four-legged metal walking frame without wheels. The user lifts and places it a short step ahead each time, giving very sturdy support."},
+      {"term": "PV", "full": "Per Vagina", "cat": "Meds & Routes", "desc": "Medicine (such as a pessary or cream) or clinical check given vaginally."},
+      {"term": "q.4.h.", "full": "Every Four Hours", "cat": "Meds & Routes", "desc": "Medication timing shorthand meaning a dose may be given every 4 hours (often seen with short-acting pain relief, up to a daily maximum)."},
+      {"term": "q.h.", "full": "Every Hour", "cat": "Meds & Routes", "desc": "Shorthand meaning “every hour” — used for frequent observations (like hourly checks in hospital) or certain hourly medicines/eye drops."},
+      {"term": "QID", "full": "Four Times Daily (quater in die)", "cat": "Meds & Routes", "desc": "Medication shorthand meaning take the medicine four times spaced across the day."},
+      {"term": "R / Rt", "full": "Right", "cat": "Hospital & Discharge", "desc": "Shorthand for the right side of the patient’s body (e.g. “Rt knee” = right knee)."},
+      {"term": "R/V", "full": "Review", "cat": "Hospital & Discharge", "desc": "A check-in or reassessment by a doctor, nurse, or allied health team (e.g. “Physio R/V prior to D/C” = physiotherapist to review before going home)."},
+      {"term": "RA", "full": "Rheumatoid Arthritis", "cat": "Conditions & Tests", "desc": "An autoimmune condition where the immune system causes painful, swollen inflammation in the lining of joints."},
+      {"term": "RACF", "full": "Residential Aged Care Facility", "cat": "Aged Care & Mobility", "desc": "An aged care home (sometimes still called a nursing home) providing 24/7 accommodation, meals, personal care, and nursing support for permanent or respite stays."},
+      {"term": "RAD / DAP", "full": "Refundable Accommodation Deposit / Daily Accommodation Payment", "cat": "Aged Care & Mobility", "desc": "The two main ways accommodation costs in an Australian aged care home can be paid: a lump-sum deposit (RAD), a daily rental-style payment (DAP), or a combination of both.", "tip": "Ask Services Australia (Financial Information Service) or an accredited aged care financial adviser to walk through the options before signing."},
+      {"term": "Respite", "full": "Short-Term Planned or Emergency Care Break", "cat": "Aged Care & Mobility", "desc": "Temporary support — either in-home, at a day centre, or a short stay in an aged care home — so a family carer can rest, recover, attend appointments, or handle an emergency.", "tip": "Ask your assessor to include residential respite approval during an IAT assessment even if you don’t need it right away."},
+      {"term": "RN / EN / AIN / PCA", "full": "Registered Nurse / Enrolled Nurse / Assistant in Nursing / Personal Care Assistant", "cat": "Aged Care & Mobility", "desc": "Different nursing and care roles you will meet in hospitals, home care, and aged care homes. RNs hold a university degree and oversee clinical care & complex meds; ENs hold a diploma working with RNs; AINs/PCAs provide warm hands-on daily personal care."},
+      {"term": "ROM", "full": "Range of Movement (or Motion)", "cat": "Hospital & Discharge", "desc": "How far a joint — such as a shoulder, hip, or knee — can comfortably bend, straighten, or turn."},
+      {"term": "RS / Resp", "full": "Respiratory System", "cat": "Hospital & Discharge", "desc": "The lungs and airways — used before notes on breathing sounds, cough, or oxygen levels."},
+      {"term": "RUQ / LUQ / RLQ / LLQ", "full": "Abdominal Quadrants (Right/Left Upper/Lower)", "cat": "Hospital & Discharge", "desc": "Doctors divide the tummy into four quarters to pinpoint pain or tenderness: RUQ = Right Upper, LUQ = Left Upper, RLQ = Right Lower, LLQ = Left Lower."},
+      {"term": "SC / subcut", "full": "Subcutaneous (Under the Skin)", "cat": "Meds & Routes", "desc": "A gentle small injection given into the fatty layer just under the skin (commonly the tummy or thigh) — used for insulin, blood-thinner injections, and some pain medicines."},
+      {"term": "SHx", "full": "Social History", "cat": "Hospital & Discharge", "desc": "Everyday living details that matter for safe care: who the person lives with, stairs at home, family carers, home care services, driving, smoking, or alcohol."},
+      {"term": "SIRS", "full": "Serious Incident Response Scheme", "cat": "Aged Care & Mobility", "desc": "An Australian Government scheme requiring approved home care and residential aged care providers to prevent, manage, and report serious incidents (such as neglect, unexplained absence, or medication harm) to the Aged Care Quality and Safety Commission."},
+      {"term": "SL", "full": "Sublingual (Under the Tongue)", "cat": "Meds & Routes", "desc": "A tablet, wafer, or spray placed under the tongue to dissolve and absorb quickly (for example, angina spray or fast-acting nausea wafers)."},
+      {"term": "SOB", "full": "Shortness of Breath", "cat": "Hospital & Discharge", "desc": "Feeling puffed, breathless, or working harder than usual to breathe."},
+      {"term": "SOBOE", "full": "Shortness of Breath On Exertion", "cat": "Hospital & Discharge", "desc": "Getting puffed or breathless during activity — such as walking to the letterbox, showering, or climbing a few steps."},
+      {"term": "SpO2 / O2", "full": "Blood Oxygen Level (Oxygen Saturation)", "cat": "Conditions & Tests", "desc": "The percentage of oxygen carried in the blood, usually checked gently with a fingertip clip (pulse oximeter). O2 simply means oxygen.", "tip": "Some people with chronic lung conditions have their own doctor-set target range — always follow your GP’s advice."},
+      {"term": "SPS / 4PS", "full": "Single-Point Stick / Four-Point Quad Stick", "cat": "Aged Care & Mobility", "desc": "Walking sticks for lighter balance support: an SPS is a standard single-tip walking stick; a 4PS (quad stick) has a wider base with four small feet for extra stability."},
+      {"term": "SS", "full": "Self-Presenting / Self-Referral", "cat": "Hospital & Discharge", "desc": "Emergency Department shorthand meaning the person arrived on their own (without an ambulance or GP referral letter)."},
+      {"term": "stat", "full": "Immediately / Right Away", "cat": "Meds & Routes", "desc": "Hospital and med-chart instruction meaning give this single dose straight away (or do this test urgently)."},
+      {"term": "Support at Home (SaH)", "full": "Support at Home Program", "cat": "Aged Care & Mobility", "desc": "Australia’s reformed government-funded home aged care program replacing Home Care Packages (HCP) with clearer quarterly budgets, restorative care, and assistive technology / home modifications (AT-HM)."},
+      {"term": "T1DM", "full": "Type 1 Diabetes Mellitus", "cat": "Conditions & Tests", "desc": "An autoimmune form of diabetes where the pancreas stops making insulin, requiring daily insulin therapy."},
+      {"term": "T2DM", "full": "Type 2 Diabetes Mellitus", "cat": "Conditions & Tests", "desc": "The most common form of diabetes in older adults, where the body becomes resistant to insulin or makes less of it. Managed with diet, activity, tablets, and/or insulin."},
+      {"term": "TDS", "full": "Three Times Daily (ter die sumendum)", "cat": "Meds & Routes", "desc": "Medication shorthand meaning take the medicine three times a day (usually morning, midday, and evening)."},
+      {"term": "TFT", "full": "Thyroid Function Tests", "cat": "Conditions & Tests", "desc": "A blood test checking thyroid hormone levels (like TSH), which affect energy, weight, mood, and heart rate."},
+      {"term": "THR / TKR", "full": "Total Hip Replacement / Total Knee Replacement", "cat": "Hospital & Discharge", "desc": "Common joint replacement operations replacing a worn-out hip (THR) or knee (TKR) joint to relieve pain and improve walking."},
+      {"term": "TIA", "full": "Transient Ischaemic Attack (“Mini-Stroke”)", "cat": "Conditions & Tests", "desc": "A brief, temporary blockage of blood flow to the brain causing stroke-like symptoms that clear up within minutes or hours. Treated urgently as an important warning sign to prevent a full stroke."},
+      {"term": "TIS / NRS", "full": "Translating and Interpreting Service / National Relay Service", "cat": "Aged Care & Mobility", "desc": "Free Australian communication support services: TIS National (131 450) provides phone/on-site interpreters in 150+ languages; NRS helps people who are d/Deaf, hard of hearing, or have speech difficulty make phone calls."},
+      {"term": "Top", "full": "Topical (On the Skin)", "cat": "Meds & Routes", "desc": "A cream, ointment, gel, lotion, or skin patch applied directly onto the outside of the skin."},
+      {"term": "Trache", "full": "Tracheostomy", "cat": "Hospital & Discharge", "desc": "A small surgical opening at the front of the neck with a breathing tube placed directly into the windpipe to help someone breathe safely."},
+      {"term": "Trop", "full": "Troponin", "cat": "Conditions & Tests", "desc": "A blood test checking for a protein released when heart muscle is stressed or injured — routinely checked in Emergency for chest pain or shortness of breath."},
+      {"term": "Tx", "full": "Treatment", "cat": "Hospital & Discharge", "desc": "The care, medicines, therapy, or procedures planned or given for a condition."},
+      {"term": "U&E / UEC", "full": "Urea, Electrolytes & Creatinine", "cat": "Conditions & Tests", "desc": "A standard blood test checking kidney function (urea, creatinine, eGFR) and body salts like sodium and potassium."},
+      {"term": "UTI / URTI / LRTI", "full": "Urinary / Upper Respiratory / Lower Respiratory Tract Infection", "cat": "Conditions & Tests", "desc": "Common infection shorthand: UTI = bladder/urine infection; URTI = nose/throat/sinus cold or infection; LRTI = chest/airway infection (like bronchitis or pneumonia).", "tip": "In older adults, a UTI can sometimes show up first as sudden confusion, tiredness, or a fall rather than stinging."},
+      {"term": "Webster-pak", "full": "Pharmacy Blister Medication Pack (Dose Administration Aid)", "cat": "Meds & Routes", "desc": "A sealed weekly blister card prepared by a local pharmacy sorting tablets by day and time (breakfast, lunch, dinner, bedtime) to make everyday medication checks much simpler and safer."},
+      {"term": "WNL", "full": "Within Normal Limits", "cat": "Hospital & Discharge", "desc": "Shorthand meaning a test result or physical check fell within the expected healthy range."}
     ];
+    const GLOSSARY_CATS = ['All', 'Aged Care & Mobility', 'Hospital & Discharge', 'Conditions & Tests', 'Meds & Routes', 'Legal'];
     let glossaryCat = 'All';
+    function escGlossaryHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
     function openGlossaryModal() {
       const s = document.getElementById('glossary-search');
       if (s) s.value = '';
@@ -3198,34 +3349,40 @@
     function closeGlossaryModal() {
       document.getElementById('glossary-modal').classList.add('hidden');
     }
-    function setGlossaryCat(cat) {
-      glossaryCat = cat;
+    function setGlossaryCat(idx) {
+      glossaryCat = GLOSSARY_CATS[idx] || 'All';
       renderGlossaryList();
     }
     function renderGlossaryList() {
-      const cats = ['All', 'Aged Care', 'Medical', 'Legal', 'Support'];
-      document.getElementById('glossary-cat-pills').innerHTML = cats.map(c => `
-        <button type="button" onclick="setGlossaryCat('${c}')" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold" style="${glossaryCat === c ? 'background: var(--brand); color: #FFFFFF;' : 'background: var(--app-bg); color: var(--ink); border: 1px solid var(--line);'}">${c}</button>
+      document.getElementById('glossary-cat-pills').innerHTML = GLOSSARY_CATS.map((c, idx) => `
+        <button type="button" onclick="setGlossaryCat(${idx})" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold" style="${glossaryCat === c ? 'background: var(--brand); color: #FFFFFF;' : 'background: var(--app-bg); color: var(--ink); border: 1px solid var(--line);'}">${escGlossaryHtml(c)}</button>
       `).join('');
-      const q = ((document.getElementById('glossary-search') || {}).value || '').trim().toLowerCase();
+      const qRaw = ((document.getElementById('glossary-search') || {}).value || '').trim();
+      const q = qRaw.toLowerCase();
       const filtered = GLOSSARY_TERMS.filter(item => {
         const catOk = glossaryCat === 'All' || item.cat === glossaryCat;
-        const qOk = !q || item.term.toLowerCase().includes(q) || item.full.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+        const qOk = !q
+          || item.term.toLowerCase().includes(q)
+          || item.full.toLowerCase().includes(q)
+          || item.desc.toLowerCase().includes(q)
+          || (item.tip && item.tip.toLowerCase().includes(q));
         return catOk && qOk;
       });
       const list = document.getElementById('glossary-list');
+      const countLine = `<div class="text-[11px] px-0.5" style="color: var(--muted);">Showing ${filtered.length} of ${GLOSSARY_TERMS.length} plain-English terms (A–Z)</div>`;
       if (!filtered.length) {
-        list.innerHTML = `<div class="p-4 rounded-2xl bg-white text-center" style="color: var(--muted);">No matching acronyms found for “${q}”.</div>`;
+        list.innerHTML = `${countLine}<div class="p-4 rounded-2xl bg-white text-center space-y-2" style="color: var(--muted); border: 1px solid var(--line-soft);"><div>No matching acronyms found for “${escGlossaryHtml(qRaw)}”.</div><button type="button" onclick="document.getElementById('glossary-search').value=''; setGlossaryCat(0);" class="px-3 py-1 rounded-full text-[11px] font-semibold" style="background: var(--brand-soft); color: var(--brand-dark);">Show All Terms</button></div>`;
         return;
       }
-      list.innerHTML = filtered.map(item => `
-        <div class="p-3.5 rounded-2xl bg-white soft-shadow space-y-1" style="border: 1px solid var(--line-soft);">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-sm font-bold" style="color: var(--brand-dark);">${item.term}</span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background: var(--brand-soft); color: var(--brand-dark);">${item.cat}</span>
+      list.innerHTML = countLine + filtered.map(item => `
+        <div class="p-3.5 rounded-2xl bg-white soft-shadow space-y-1.5" style="border: 1px solid var(--line-soft);">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="px-2 py-0.5 rounded-lg text-xs font-extrabold" style="background: var(--brand-soft); color: var(--brand-dark);">${escGlossaryHtml(item.term)}</span>
+            <span class="text-[10px] font-bold uppercase tracking-wide" style="color: var(--muted);">${escGlossaryHtml(item.cat)}</span>
           </div>
-          <div class="font-semibold text-xs" style="color: var(--ink);">${item.full}</div>
-          <div class="leading-relaxed" style="color: var(--muted);">${item.desc}</div>
+          <div class="font-semibold text-xs" style="color: var(--ink);">${escGlossaryHtml(item.full)}</div>
+          <div class="leading-relaxed" style="color: var(--muted);">${escGlossaryHtml(item.desc)}</div>
+          ${item.tip ? `<div class="p-2 rounded-xl text-[11px] leading-snug" style="background: #EEF7F1; color: #245B3A; border: 1px solid #CBE7D6;"><strong>Family tip:</strong> ${escGlossaryHtml(item.tip)}</div>` : ''}
         </div>
       `).join('');
     }
