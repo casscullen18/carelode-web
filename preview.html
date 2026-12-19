@@ -2235,29 +2235,29 @@
       {
         id: 'annual',
         title: 'Yearly Family Plan',
-        price: '$119 AUD',
+        price: '$99.99 AUD',
         period: '/ year',
-        badge: 'BEST VALUE • SAVE 34%',
-        subtitle: 'Includes 14-day free trial • Just $9.92/mo',
-        cta: 'Start 14-Day Free Trial ($119/yr after)',
+        badge: 'BEST VALUE • SAVE 36%',
+        subtitle: '14-day free trial • $8.33/mo • Save 36%',
+        cta: 'Start 14-Day Free Trial ($99.99/yr after)',
       },
       {
         id: 'monthly',
         title: 'Monthly Family Plan',
-        price: '$14.99 AUD',
+        price: '$12.99 AUD',
         period: '/ month',
         badge: '',
-        subtitle: 'Includes 14-day free trial • Cancel anytime',
-        cta: 'Start 14-Day Free Trial ($14.99/mo after)',
+        subtitle: '14-day free trial • Cancel anytime',
+        cta: 'Start 14-Day Free Trial ($12.99/mo after)',
       },
       {
         id: 'pass_3m',
         title: 'Assessment Ready Pass',
-        price: '$39.99 AUD',
+        price: '$34.99 AUD',
         period: 'once',
         badge: 'NO SUBSCRIPTION',
-        subtitle: 'One-off payment • 3 full months of CareLode Plus',
-        cta: 'Unlock 3-Month Pass ($39.99 once)',
+        subtitle: 'One-off • 3 full months of CareLode Plus, no auto-renewal',
+        cta: 'Unlock 3-Month Pass ($34.99 once)',
       },
     ];
 
@@ -2279,9 +2279,9 @@
     ];
 
     function getPlanLabel(id) {
-      if (id === 'annual') return 'CareLode Plus — Yearly ($119 AUD/yr)';
-      if (id === 'monthly') return 'CareLode Plus — Monthly ($14.99 AUD/mo)';
-      if (id === 'pass_3m') return 'Assessment Ready Pass ($39.99 AUD • 3 Months)';
+      if (id === 'annual') return 'Yearly Family Plan ($99.99 AUD/yr)';
+      if (id === 'monthly') return 'Monthly Family Plan ($12.99 AUD/mo)';
+      if (id === 'pass_3m') return 'Assessment Ready Pass ($34.99 AUD • 3 Months)';
       return 'Free Forever Plan';
     }
 
@@ -2322,7 +2322,7 @@
     function handlePrototypePdfAction(mode) {
       if (state.planId === 'free') {
         closeReportModal();
-        openPaywall('Clean PDF exports (IAT Pack, Residential AN-ACC Handover & GP Brief) are part of CareLode Plus — try free for 14 days or grab the one-off $39.99 Assessment Ready Pass.');
+        openPaywall('Clean PDF exports (IAT Pack, Residential AN-ACC Handover & GP Brief) are part of CareLode Plus — try free for 14 days or grab the one-off $34.99 Assessment Ready Pass.');
         return;
       }
       showToast(mode === 'pdf' ? 'Clean PDF saved to phone (CareLode Plus)' : 'Ready to share with Assessor, GP or Facility (CareLode Plus)');
@@ -2385,7 +2385,7 @@
 
         <div class="text-center space-y-1.5 pt-1 pb-2">
           <button onclick="restorePrototypePurchases()" class="text-xs font-semibold underline" style="color: var(--brand-dark);">Restore Purchases</button>
-          <p class="text-[11px] leading-relaxed" style="color: var(--muted);">Prices are in Australian Dollars (AUD) inclusive of GST. Subscriptions renew automatically via your Apple App Store or Google Play account unless cancelled at least 24 hours before renewal. The Assessment Ready Pass is a one-off purchase and does not renew.</p>
+          <p class="text-[11px] leading-relaxed" style="color: var(--muted);">Prices are shown in Australian Dollars (AUD). Subscriptions renew automatically via your Apple App Store or Google Play account unless cancelled at least 24 hours before renewal. The Assessment Ready Pass is a one-off purchase and does not renew.</p>
         </div>
       `;
     }
@@ -2402,7 +2402,7 @@
             <div>
               <div class="text-[11px] font-bold uppercase tracking-wide" style="color: ${isPlus ? 'var(--sage-ink)' : 'var(--brand)'};">Family Plan</div>
               <div class="text-sm font-semibold mt-0.5" style="color: var(--ink);">${getPlanLabel(state.planId)}</div>
-              <div class="text-xs mt-0.5 leading-relaxed" style="color: var(--muted);">${isPlus ? 'Whole family unlocked • PDF exports, multi-parent &amp; cloud sync active.' : '1 subscription covers the whole family — or grab a one-off $39.99 3-month Assessment Pass.'}</div>
+              <div class="text-xs mt-0.5 leading-relaxed" style="color: var(--muted);">${isPlus ? 'Whole family unlocked • PDF exports, multi-parent &amp; cloud sync active.' : '1 subscription covers the whole family — or grab a one-off $34.99 3-month Assessment Pass.'}</div>
             </div>
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0" style="background: ${isPlus ? 'var(--sage-bg)' : 'var(--brand-soft)'}; color: ${isPlus ? 'var(--sage-ink)' : 'var(--brand-dark)'};">${isPlus ? 'Active' : 'Free'}</span>
           </div>
@@ -4754,10 +4754,10 @@
           </div>
 
           ${!isPlus ? `
-            <button onclick="openPaywall('Unlock clean 1-tap PDF exports for Assessors, Facilities &amp; GPs with CareLode Plus — 14-day free trial or $39.99 one-off 3-month Assessment Pass.')" class="w-full text-left p-3.5 rounded-2xl flex items-center justify-between gap-3" style="background: var(--warm-bg); border: 1px solid var(--line-soft);">
+            <button onclick="openPaywall('Unlock clean 1-tap PDF exports for Assessors, Facilities &amp; GPs with CareLode Plus — 14-day free trial or $34.99 one-off 3-month Assessment Pass.')" class="w-full text-left p-3.5 rounded-2xl flex items-center justify-between gap-3" style="background: var(--warm-bg); border: 1px solid var(--line-soft);">
               <div class="text-xs">
                 <div class="font-semibold" style="color: var(--warm-ink);">PDF Exports &amp; Sharing • CareLode Plus</div>
-                <div class="mt-0.5" style="color: var(--muted);">Read on screen free anytime, or unlock PDFs (14-day free trial or $39.99 once).</div>
+                <div class="mt-0.5" style="color: var(--muted);">Read on screen free anytime, or unlock PDFs (14-day free trial or $34.99 once).</div>
               </div>
               <span class="text-xs font-semibold shrink-0" style="color: var(--brand-dark);">Plans →</span>
             </button>
